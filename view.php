@@ -29,27 +29,27 @@ $l = optional_param('l', 0, PARAM_INT);/*description ID*/
 if ($id) {
     $PAGE->set_url('/mod/description/index.php', array('id' => $id));
     if (! $cm = get_coursemodule_from_id('description', $id)) {
-        print_error('invalidcoursemodule');
+        throw new moodle_exception('invalidcoursemodule');
     }
 
     if (! $course = $DB->get_record("course", array("id" => $cm->course))) {
-        print_error('coursemisconf');
+        throw new moodle_exception('coursemisconf');
     }
 
     if (! $desc = $DB->get_record("description", array("id" => $cm->instance))) {
-        print_error('invalidcoursemodule');
+        throw new moodle_exception('invalidcoursemodule');
     }
 
 } else {
     $PAGE->set_url('/mod/description/index.php', array('l' => $l));
     if (! $desc = $DB->get_record("description", array("id" => $l))) {
-        print_error('invalidcoursemodule');
+        throw new moodle_exception('invalidcoursemodule');
     }
     if (! $course = $DB->get_record("course", array("id" => $desc->course))) {
-        print_error('coursemisconf');
+        throw new moodle_exception('coursemisconf');
     }
     if (! $cm = get_coursemodule_from_instance("description", $desc->id, $course->id)) {
-        print_error('invalidcoursemodule');
+        throw new moodle_exception('invalidcoursemodule');
     }
 }
 
